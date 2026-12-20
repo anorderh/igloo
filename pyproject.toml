@@ -7,3 +7,6 @@ name = "pc_home"
 version = "0.1.0"
 description = ""
 dependencies = ["sqlmodel>=0.0.21", "PyQt6>=6", "PyYAML>=6"]
+
+[project.scripts]
+pc-home = "pc_home.main:production"

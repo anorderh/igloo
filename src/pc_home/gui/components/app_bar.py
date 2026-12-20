@@ -48,7 +48,6 @@ class AppBar(QWidget):
         button.setToolTip(label)
         button.setAccessibleName(label)
         button.setFixedSize(36, 36)
-        button.setEnabled(False)
         return button
 
     def set_path(self, folders: list[Shortcut]) -> None:

@@ -10,6 +10,8 @@ from .shortcut_tile import ShortcutTile
 
 class ShortcutGrid(QWidget):
     activated = pyqtSignal(object)
+    edit_requested = pyqtSignal(object)
+    delete_requested = pyqtSignal(object)
     GUTTER = 36
     CELL_WIDTH = ShortcutTile.WIDTH + 8
     CELL_HEIGHT = ShortcutTile.HEIGHT + 12
@@ -39,9 +41,10 @@ class ShortcutGrid(QWidget):
     def capacity(self) -> int:
         return self.columns * self.rows
 
-    def set_shortcuts(self, shortcuts: Sequence[Shortcut]) -> None:
+    def set_shortcuts(self, shortcuts: Sequence[Shortcut], page: int = 0) -> None:
         self.shortcuts = list(shortcuts)
-        self.page = 0
+        last_page = max(0, (len(self.shortcuts) - 1) // self.capacity)
+        self.page = max(0, min(page, last_page))
         self._render_page()
 
     def _change_page(self, step: int) -> None:
@@ -77,6 +80,8 @@ class ShortcutGrid(QWidget):
         self.next.setVisible(end < len(self.shortcuts))
         for shortcut in self.shortcuts[start:end]:
             tile = ShortcutTile(shortcut, self)
+            tile.edit_requested.connect(self.edit_requested)
+            tile.delete_requested.connect(self.delete_requested)
             tile.clicked.connect(lambda checked, item=shortcut: self.activated.emit(item))
             self.tiles.append(tile)
         self._position_tiles()

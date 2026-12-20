@@ -3,12 +3,17 @@ from threading import Thread
 
 from PyQt6.QtWidgets import QMainWindow, QMessageBox, QVBoxLayout, QWidget
 from sqlmodel import select
+from sqlalchemy.exc import SQLAlchemyError
+from yaml import YAMLError
 
 from pc_home.app.config import Config
+from pc_home.app.shortcuts import ShortcutManager
 from pc_home.db import Database
 from pc_home.db.entities import Shortcut, ShortcutType
 from pc_home.gui.components.app_bar import AppBar
 from pc_home.gui.components.shortcut_grid import ShortcutGrid
+from pc_home.gui.modals.settings_modal import SettingsModal
+from pc_home.gui.modals.shortcut_modal import ShortcutModal
 
 
 class MainWindow(QMainWindow):
@@ -16,6 +21,7 @@ class MainWindow(QMainWindow):
         super().__init__()
         self.db = db
         self.config = config
+        self.manager = ShortcutManager(db, config)
         self.setWindowTitle("PC Home")
         self.resize(900, 700)
 
@@ -30,6 +36,10 @@ class MainWindow(QMainWindow):
         self.setCentralWidget(content)
 
         self.app_bar.navigate_requested.connect(self.load_folder)
+        self.app_bar.create_requested.connect(self._edit)
+        self.app_bar.settings_requested.connect(self._settings)
+        self.grid.edit_requested.connect(self._edit)
+        self.grid.delete_requested.connect(self._delete)
         self.grid.activated.connect(self._activate)
         self.load_folder(self._starting_folder_id())
 
@@ -66,7 +76,7 @@ class MainWindow(QMainWindow):
         # Reap the child without blocking Qt or delaying application shutdown.
         Thread(target=process.wait, daemon=True).start()
 
-    def load_folder(self, folder_id: int | None) -> None:
+    def load_folder(self, folder_id: int | None, *, page: int = 0) -> None:
         with self.db.session() as session:
             # Follow parent IDs so breadcrumbs also work on a nested startup path.
             folders = []
@@ -92,4 +102,29 @@ class MainWindow(QMainWindow):
         self.current_folder_id = folder_id
         self.folders = folders[::-1]
         self.app_bar.set_path(self.folders)
-        self.grid.set_shortcuts(children)
+        self.grid.set_shortcuts(children, page)
+
+    def _edit(self, item: Shortcut | None = None) -> None:
+        dialog = ShortcutModal(self, self.manager, self.current_folder_id, item)
+        if dialog.exec():
+            self.load_folder(self.current_folder_id, page=self.grid.page)
+        dialog.deleteLater()
+
+    def _settings(self) -> None:
+        dialog = SettingsModal(self, self.manager)
+        dialog.exec()
+        dialog.deleteLater()
+
+    def _delete(self, item: Shortcut) -> None:
+        message = f'Delete “{item.label}”?'
+        if item.type == ShortcutType.FOLDER:
+            message += "\nAll nested shortcuts and folders will also be deleted."
+        buttons = QMessageBox.StandardButton
+        if QMessageBox.warning(self, "Confirm deletion", message,
+                               buttons.Yes | buttons.Cancel, buttons.Cancel) != buttons.Yes:
+            return
+        try:
+            self.manager.delete(item)
+        except (OSError, ValueError, SQLAlchemyError, YAMLError) as error:
+            QMessageBox.warning(self, "Could not delete", str(error))
+        self.load_folder(self.current_folder_id, page=self.grid.page)

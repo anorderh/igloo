@@ -1,12 +1,14 @@
-from PyQt6.QtCore import QSize, Qt
+from PyQt6.QtCore import QSize, Qt, pyqtSignal
 from PyQt6.QtGui import QIcon, QPixmap
-from PyQt6.QtWidgets import QStyle, QToolButton, QWidget
+from PyQt6.QtWidgets import QMenu, QStyle, QToolButton, QWidget
 
 from pc_home.db.entities import Shortcut, ShortcutType
 from pc_home.pathes import ASSETS_DIR
 
 
 class ShortcutTile(QToolButton):
+    edit_requested = pyqtSignal(object)
+    delete_requested = pyqtSignal(object)
     WIDTH = 128
     HEIGHT = 96
 
@@ -35,3 +37,14 @@ class ShortcutTile(QToolButton):
         if self.shortcut.type == ShortcutType.FOLDER:
             return self.style().standardIcon(standard.SP_DirIcon)
         return self.style().standardIcon(standard.SP_FileIcon)
+
+    def contextMenuEvent(self, event) -> None:
+        menu = QMenu(self)
+        edit = menu.addAction("Edit")
+        delete = menu.addAction("Delete")
+        chosen = menu.exec(event.globalPos())
+        menu.deleteLater()
+        if chosen == edit:
+            self.edit_requested.emit(self.shortcut)
+        elif chosen == delete:
+            self.delete_requested.emit(self.shortcut)
