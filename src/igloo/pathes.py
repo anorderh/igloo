@@ -13,3 +13,5 @@ IGLOO_APP_DIR = (
 DB_PATH = IGLOO_APP_DIR / "igloo.db"
 CONFIG_PATH = IGLOO_APP_DIR / "config.yaml"
 ASSETS_DIR = IGLOO_APP_DIR / "assets"
+DESKTOP_PATH = Path("/usr/share/applications/igloo.desktop")
+AUTOSTART_PATH = Path.home() / ".config/autostart/igloo.desktop"

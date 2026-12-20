@@ -1,10 +1,11 @@
+import shutil
 from dataclasses import dataclass, field
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 
 import yaml
 
-from igloo.pathes import CONFIG_PATH
+from igloo.pathes import AUTOSTART_PATH, CONFIG_PATH, DESKTOP_PATH
 
 
 @dataclass
@@ -31,6 +32,18 @@ class Config:
         if not isinstance(starting_path, str) or not starting_path.startswith("/"):
             raise ValueError(f"starting_path in {path} must start with '/'")
         return cls(starting_path=starting_path, _path=path)
+
+    @staticmethod
+    def is_autostart_enabled() -> bool:
+        return AUTOSTART_PATH.is_file()
+
+    @staticmethod
+    def set_autostart(enabled: bool) -> None:
+        if enabled:
+            AUTOSTART_PATH.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(DESKTOP_PATH, AUTOSTART_PATH)
+        else:
+            AUTOSTART_PATH.unlink(missing_ok=True)
 
     def save_starting_path(self, path: str) -> None:
         data = {}

@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Igloo
+Exec=/usr/bin/igloo
+Icon=/usr/share/icons/hicolor/512x512/apps/igloo_icon.png
+Terminal=false
+Categories=Utility;

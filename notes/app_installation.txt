@@ -1,0 +1,15 @@
+
+How this app will work:
+- We follow the os_structure.txt format
+    opt/igloo is app dir
+    opt/igloo/igloo.db has the data
+    opt/igloo/config.yaml has our config
+    create a venv and move it to opt/igloo/venv
+    opt/igloo/assets, has assets uploaded for shortcuts
+- We'll define an alias at usr/bin/igloo, i.e. which just does /opt/igloo/venv/python -m main.python
+    This will be the shortcut for running the app.
+- Move the usr/share assets
+    usr/share/applications/igloo.desktop for making a desktop file
+    usr/share/icons/...., for wher ethe igloo icon is mvoed to.
+
+That should be it actually.
