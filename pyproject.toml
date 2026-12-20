@@ -12,4 +12,4 @@ dependencies = ["sqlmodel>=0.0.21", "PyQt6>=6", "PyYAML>=6"]
 igloo = "igloo.main:production"
 
 [tool.setuptools.package-data]
-"igloo.gui" = ["styles/*.qss", "styles/*.svg", "styles/*.webp"]
+"igloo.gui" = ["styles/*.qss", "styles/*.svg", "styles/*.webp", "icons/*.svg", "icons/*.json", "icons/*.txt"]

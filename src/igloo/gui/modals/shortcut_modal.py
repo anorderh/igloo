@@ -12,7 +12,8 @@ from yaml import YAMLError
 from igloo.app.shortcuts import ShortcutManager, within
 from igloo.db.entities import Shortcut, ShortcutType
 from igloo.pathes import ASSETS_DIR
-from igloo.gui.theme import default_icon
+from igloo.gui.icon_library import resolve_icon
+from igloo.gui.modals.icon_picker import IconPickerDialog
 
 
 class ShortcutModal(QDialog):
@@ -34,7 +35,10 @@ class ShortcutModal(QDialog):
         self.preview = QLabel()
         self.preview.setAlignment(Qt.AlignmentFlag.AlignCenter)
         icons.addWidget(self.preview)
-        choose = QPushButton("Choose image…")
+        library = QPushButton("Choose icon…")
+        library.clicked.connect(self._choose_icon)
+        icons.addWidget(library)
+        choose = QPushButton("Upload image…")
         choose.clicked.connect(self._choose_image)
         icons.addWidget(choose)
         reset = QPushButton("Use default")
@@ -87,14 +91,20 @@ class ShortcutModal(QDialog):
         self.command.setVisible(not folder)
         self.command_label.setVisible(not folder)
         image = self.image
-        if image.isNull() and self.icon_path:
-            image = QPixmap(str(ASSETS_DIR / self.icon_path))
         if image.isNull():
             kind = ShortcutType.FOLDER if folder else ShortcutType.SHORTCUT
-            image = default_icon(kind).pixmap(72, 72)
+            image = resolve_icon(self.icon_path, kind).pixmap(72, 72)
         self.preview.setPixmap(image.scaled(
             72, 72, Qt.AspectRatioMode.KeepAspectRatio, Qt.TransformationMode.SmoothTransformation
         ))
+
+    def _choose_icon(self):
+        picker = IconPickerDialog(self, self.icon_path if self.image.isNull() else None)
+        if picker.exec() and picker.reference:
+            self.image = QPixmap()
+            self.icon_path = picker.reference
+            self._update_fields()
+        picker.deleteLater()
 
     def _choose_image(self):
         name, _ = QFileDialog.getOpenFileName(self, "Choose image")

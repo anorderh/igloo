@@ -7,6 +7,7 @@ from PyQt6.QtWidgets import QAbstractButton, QApplication
 from igloo.db.entities import ShortcutType
 
 STYLES = Path(__file__).parent / "styles"
+PRIMARY_COLOR = "#6096ff"
 
 
 class _ButtonCursors(QObject):
@@ -31,7 +32,7 @@ def apply_theme(app: QApplication) -> None:
         role.Window: "#121417", role.WindowText: "#f1f3f5",
         role.Base: "#191c21", role.Text: "#f1f3f5",
         role.Button: "#22262d", role.ButtonText: "#f1f3f5",
-        role.Highlight: "#6096ff", role.HighlightedText: "#101826",
+        role.Highlight: PRIMARY_COLOR, role.HighlightedText: "#101826",
         role.Link: "#91b7ff", role.PlaceholderText: "#9ca3af",
     }.items():
         palette.setColor(key, QColor(color))

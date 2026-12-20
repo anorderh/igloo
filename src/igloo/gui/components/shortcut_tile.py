@@ -1,10 +1,8 @@
 from PyQt6.QtCore import QSize, Qt, QTimer, pyqtSignal
-from PyQt6.QtGui import QIcon, QPixmap
 from PyQt6.QtWidgets import QMenu, QToolButton, QWidget
 
 from igloo.db.entities import Shortcut
-from igloo.gui.theme import default_icon
-from igloo.pathes import ASSETS_DIR
+from igloo.gui.icon_library import resolve_icon
 
 
 class ShortcutTile(QToolButton):
@@ -30,7 +28,7 @@ class ShortcutTile(QToolButton):
         self.setToolButtonStyle(Qt.ToolButtonStyle.ToolButtonTextUnderIcon)
         self.setObjectName("shortcutTile")
         self.setIconSize(QSize(icon_size, icon_size))
-        self.setIcon(self._load_icon())
+        self.setIcon(resolve_icon(shortcut.icon_path, shortcut.type))
         self.setAccessibleName(shortcut.label)
         self.setToolTip(shortcut.label)
         self.ensurePolished()
@@ -67,14 +65,6 @@ class ShortcutTile(QToolButton):
             event.accept()
             return
         super().mouseReleaseEvent(event)
-
-    def _load_icon(self) -> QIcon:
-        if self.shortcut.icon_path:
-            image = QPixmap(str(ASSETS_DIR / self.shortcut.icon_path))
-            if not image.isNull():
-                return QIcon(image)
-
-        return default_icon(self.shortcut.type)
 
     def contextMenuEvent(self, event) -> None:
         menu = QMenu(self)

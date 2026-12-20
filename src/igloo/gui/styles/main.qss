@@ -56,3 +56,15 @@ QScrollBar::handle:horizontal { background: #485365; border-radius: 3px; min-wid
 QScrollBar::add-line:horizontal, QScrollBar::sub-line:horizontal { width: 0; }
 QScrollBar::add-page:horizontal, QScrollBar::sub-page:horizontal { background: transparent; }
 QComboBox::down-arrow { image: url(pchome:down.svg); width: 14px; height: 14px; }
+
+QListWidget#iconGrid::item {
+    border: 1px solid transparent;
+    border-radius: 8px;
+    padding: 4px;
+}
+QListWidget#iconGrid::item:hover { background: #303641; }
+QListWidget#iconGrid::item:selected {
+    background: #38475e;
+    border-color: #6096ff;
+    color: #f1f3f5;
+}

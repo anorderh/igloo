@@ -1,0 +1,1294 @@
+{
+  "terminal": [
+    "Development",
+    [
+      "code",
+      "command line",
+      "prompt",
+      "shell"
+    ]
+  ],
+  "code": [
+    "Development",
+    [
+      "source",
+      "programming",
+      "html",
+      "xml"
+    ]
+  ],
+  "code-xml": [
+    "Development",
+    [
+      "source",
+      "programming",
+      "html",
+      "xml"
+    ]
+  ],
+  "braces": [
+    "Development",
+    [
+      "json",
+      "code",
+      "token",
+      "curly brackets",
+      "data",
+      "{",
+      "}"
+    ]
+  ],
+  "bug": [
+    "Development",
+    [
+      "issue",
+      "report",
+      "debug",
+      "code",
+      "insect"
+    ]
+  ],
+  "git-branch": [
+    "Development",
+    [
+      "code",
+      "version control"
+    ]
+  ],
+  "git-commit-horizontal": [
+    "Development",
+    [
+      "code",
+      "version control",
+      "waypoint",
+      "stop",
+      "station"
+    ]
+  ],
+  "git-merge": [
+    "Development",
+    [
+      "code",
+      "version control"
+    ]
+  ],
+  "git-pull-request": [
+    "Development",
+    [
+      "code",
+      "version control",
+      "open"
+    ]
+  ],
+  "database": [
+    "Development",
+    [
+      "storage",
+      "memory",
+      "container",
+      "tin",
+      "pot",
+      "bytes",
+      "servers"
+    ]
+  ],
+  "server": [
+    "Development",
+    [
+      "cloud",
+      "storage"
+    ]
+  ],
+  "binary": [
+    "Development",
+    [
+      "code",
+      "digits",
+      "computer",
+      "zero",
+      "one",
+      "boolean"
+    ]
+  ],
+  "package": [
+    "Development",
+    [
+      "box",
+      "container",
+      "storage",
+      "sealed",
+      "delivery",
+      "undelivered",
+      "unopened",
+      "packed",
+      "archive",
+      "zip",
+      "module"
+    ]
+  ],
+  "blocks": [
+    "Development",
+    [
+      "addon",
+      "plugin",
+      "integration",
+      "extension",
+      "package",
+      "build",
+      "stack",
+      "toys",
+      "kids",
+      "children",
+      "learning"
+    ]
+  ],
+  "container": [
+    "Development",
+    [
+      "storage",
+      "shipping",
+      "freight",
+      "supply chain",
+      "docker",
+      "environment",
+      "devops",
+      "code",
+      "coding"
+    ]
+  ],
+  "regex": [
+    "Development",
+    [
+      "search",
+      "text",
+      "code"
+    ]
+  ],
+  "webhook": [
+    "Development",
+    [
+      "push api",
+      "interface",
+      "callback"
+    ]
+  ],
+  "workflow": [
+    "Development",
+    [
+      "action",
+      "continuous integration",
+      "ci",
+      "automation",
+      "devops",
+      "network",
+      "node",
+      "connection"
+    ]
+  ],
+  "file-code": [
+    "Development",
+    [
+      "script",
+      "document",
+      "gist",
+      "html",
+      "xml",
+      "property list",
+      "plist"
+    ]
+  ],
+  "laptop": [
+    "Development",
+    [
+      "computer",
+      "screen",
+      "remote"
+    ]
+  ],
+  "folder": [
+    "Files",
+    [
+      "directory"
+    ]
+  ],
+  "folder-open": [
+    "Files",
+    [
+      "directory"
+    ]
+  ],
+  "folder-code": [
+    "Files",
+    [
+      "directory",
+      "coding",
+      "develop",
+      "software"
+    ]
+  ],
+  "folder-heart": [
+    "Files",
+    [
+      "directory",
+      "heart",
+      "favourite",
+      "bookmark",
+      "quick link"
+    ]
+  ],
+  "folder-lock": [
+    "Files",
+    [
+      "directory",
+      "lock",
+      "private",
+      "security",
+      "protected"
+    ]
+  ],
+  "file": [
+    "Files",
+    [
+      "document"
+    ]
+  ],
+  "files": [
+    "Files",
+    [
+      "multiple",
+      "copy",
+      "documents"
+    ]
+  ],
+  "file-text": [
+    "Files",
+    [
+      "data",
+      "txt",
+      "pdf",
+      "document"
+    ]
+  ],
+  "file-image": [
+    "Files",
+    [
+      "image",
+      "graphics",
+      "photo",
+      "picture"
+    ]
+  ],
+  "archive": [
+    "Files",
+    [
+      "index",
+      "backup",
+      "box",
+      "storage",
+      "records"
+    ]
+  ],
+  "download": [
+    "Files",
+    [
+      "import",
+      "export",
+      "save"
+    ]
+  ],
+  "upload": [
+    "Files",
+    [
+      "file"
+    ]
+  ],
+  "save": [
+    "Files",
+    [
+      "floppy disk"
+    ]
+  ],
+  "paperclip": [
+    "Files",
+    [
+      "attachment",
+      "file"
+    ]
+  ],
+  "trash-2": [
+    "Files",
+    [
+      "garbage",
+      "delete",
+      "remove",
+      "bin"
+    ]
+  ],
+  "globe": [
+    "Internet",
+    [
+      "world",
+      "browser",
+      "language",
+      "translate"
+    ]
+  ],
+  "earth": [
+    "Internet",
+    [
+      "world",
+      "browser",
+      "language",
+      "translate",
+      "globe"
+    ]
+  ],
+  "link": [
+    "Internet",
+    [
+      "chain",
+      "url"
+    ]
+  ],
+  "cloud": [
+    "Internet",
+    [
+      "weather"
+    ]
+  ],
+  "cloud-download": [
+    "Internet",
+    [
+      "import"
+    ]
+  ],
+  "wifi": [
+    "Internet",
+    [
+      "connection",
+      "signal",
+      "wireless"
+    ]
+  ],
+  "network": [
+    "Internet",
+    [
+      "tree"
+    ]
+  ],
+  "mail": [
+    "Internet",
+    [
+      "email",
+      "message",
+      "letter",
+      "unread"
+    ]
+  ],
+  "send": [
+    "Internet",
+    [
+      "email",
+      "message",
+      "mail",
+      "paper airplane",
+      "paper aeroplane",
+      "submit"
+    ]
+  ],
+  "message-circle": [
+    "Internet",
+    [
+      "comment",
+      "chat",
+      "conversation",
+      "dialog",
+      "feedback",
+      "speech bubble"
+    ]
+  ],
+  "messages-square": [
+    "Internet",
+    [
+      "comment",
+      "chat",
+      "conversation",
+      "dialog",
+      "feedback",
+      "speech bubbles",
+      "copy",
+      "multiple"
+    ]
+  ],
+  "rss": [
+    "Internet",
+    [
+      "feed",
+      "subscribe",
+      "news",
+      "updates",
+      "notifications",
+      "content",
+      "blog",
+      "articles",
+      "broadcast",
+      "syndication",
+      "reader",
+      "channels",
+      "posts",
+      "publishing",
+      "digest",
+      "alert",
+      "following",
+      "inbox",
+      "newsletter",
+      "weblog",
+      "podcast"
+    ]
+  ],
+  "radio": [
+    "Internet",
+    [
+      "signal",
+      "broadcast",
+      "connectivity",
+      "live",
+      "frequency"
+    ]
+  ],
+  "cast": [
+    "Internet",
+    [
+      "chromecast",
+      "airplay",
+      "screen"
+    ]
+  ],
+  "compass": [
+    "Internet",
+    [
+      "direction",
+      "north",
+      "east",
+      "south",
+      "west",
+      "safari",
+      "browser"
+    ]
+  ],
+  "music": [
+    "Media",
+    [
+      "note",
+      "quaver",
+      "eighth note"
+    ]
+  ],
+  "headphones": [
+    "Media",
+    [
+      "music",
+      "audio",
+      "sound"
+    ]
+  ],
+  "mic": [
+    "Media",
+    [
+      "record",
+      "sound",
+      "listen",
+      "radio",
+      "podcast",
+      "microphone"
+    ]
+  ],
+  "volume-2": [
+    "Media",
+    [
+      "music",
+      "sound",
+      "speaker"
+    ]
+  ],
+  "video": [
+    "Media",
+    [
+      "camera",
+      "movie",
+      "film",
+      "recording",
+      "motion picture",
+      "camcorder",
+      "reel"
+    ]
+  ],
+  "camera": [
+    "Media",
+    [
+      "photo",
+      "webcam",
+      "video"
+    ]
+  ],
+  "image": [
+    "Media",
+    [
+      "picture",
+      "photo"
+    ]
+  ],
+  "film": [
+    "Media",
+    [
+      "movie",
+      "video",
+      "reel",
+      "camera",
+      "cinema",
+      "entertainment"
+    ]
+  ],
+  "play": [
+    "Media",
+    [
+      "music",
+      "audio",
+      "video",
+      "start",
+      "run"
+    ]
+  ],
+  "pause": [
+    "Media",
+    [
+      "music",
+      "stop"
+    ]
+  ],
+  "list-music": [
+    "Media",
+    [
+      "playlist",
+      "queue",
+      "music",
+      "audio",
+      "playback"
+    ]
+  ],
+  "speaker": [
+    "Media",
+    [
+      "sound",
+      "audio",
+      "music",
+      "tweeter",
+      "subwoofer",
+      "bass",
+      "production",
+      "producer",
+      "dj"
+    ]
+  ],
+  "podcast": [
+    "Media",
+    [
+      "audio",
+      "music",
+      "mic",
+      "talk",
+      "voice",
+      "subscribe",
+      "subscription",
+      "stream"
+    ]
+  ],
+  "tv": [
+    "Media",
+    [
+      "television",
+      "stream",
+      "display",
+      "widescreen",
+      "high-definition",
+      "hd",
+      "1080p",
+      "4k",
+      "8k",
+      "smart",
+      "digital",
+      "video",
+      "entertainment",
+      "showtime",
+      "channels",
+      "terrestrial",
+      "satellite",
+      "cable",
+      "broadcast",
+      "live",
+      "frequency",
+      "tune",
+      "scan",
+      "aerial",
+      "receiver",
+      "transmission",
+      "signal",
+      "connection",
+      "connectivity"
+    ]
+  ],
+  "clapperboard": [
+    "Media",
+    [
+      "movie",
+      "film",
+      "video",
+      "camera",
+      "cinema",
+      "cut",
+      "action",
+      "television",
+      "tv",
+      "show",
+      "entertainment"
+    ]
+  ],
+  "calendar": [
+    "Productivity",
+    [
+      "date",
+      "month",
+      "year",
+      "event",
+      "birthday",
+      "birthdate"
+    ]
+  ],
+  "clock": [
+    "Productivity",
+    [
+      "time",
+      "watch",
+      "alarm"
+    ]
+  ],
+  "timer": [
+    "Productivity",
+    [
+      "time",
+      "timer",
+      "stopwatch"
+    ]
+  ],
+  "notebook": [
+    "Productivity",
+    [
+      "notepad",
+      "notes",
+      "stationery",
+      "sketchbook",
+      "moleskine",
+      "closure",
+      "strap",
+      "band",
+      "elastic",
+      "organizer",
+      "organiser",
+      "planner",
+      "diary",
+      "journal",
+      "writing",
+      "written",
+      "writer",
+      "reading",
+      "high school",
+      "university",
+      "college",
+      "academy",
+      "student",
+      "study",
+      "homework",
+      "research"
+    ]
+  ],
+  "pen": [
+    "Productivity",
+    [
+      "pencil",
+      "change",
+      "create",
+      "draw",
+      "writer",
+      "writing",
+      "biro",
+      "ink",
+      "marker",
+      "felt tip",
+      "stationery",
+      "artist"
+    ]
+  ],
+  "pencil": [
+    "Productivity",
+    [
+      "rubber",
+      "edit",
+      "create",
+      "draw",
+      "sketch",
+      "draft",
+      "writer",
+      "writing",
+      "stationery",
+      "artist"
+    ]
+  ],
+  "clipboard-list": [
+    "Productivity",
+    [
+      "copy",
+      "paste",
+      "tasks"
+    ]
+  ],
+  "list-checks": [
+    "Productivity",
+    [
+      "todo",
+      "done",
+      "check",
+      "tick",
+      "complete",
+      "tasks",
+      "items",
+      "pending"
+    ]
+  ],
+  "check": [
+    "Productivity",
+    [
+      "done",
+      "todo",
+      "tick",
+      "complete",
+      "task"
+    ]
+  ],
+  "book-open": [
+    "Productivity",
+    [
+      "reading",
+      "pages",
+      "booklet",
+      "magazine",
+      "leaflet",
+      "pamphlet",
+      "library",
+      "writing",
+      "written",
+      "writer",
+      "author",
+      "story",
+      "script",
+      "screenplay",
+      "fiction",
+      "novel",
+      "information",
+      "knowledge",
+      "education",
+      "high school",
+      "university",
+      "college",
+      "academy",
+      "student",
+      "study",
+      "learning",
+      "homework",
+      "research",
+      "documentation",
+      "revealed",
+      "blank",
+      "plain"
+    ]
+  ],
+  "bookmark": [
+    "Productivity",
+    [
+      "read",
+      "clip",
+      "marker",
+      "tag"
+    ]
+  ],
+  "briefcase": [
+    "Productivity",
+    [
+      "work",
+      "bag",
+      "baggage",
+      "folder"
+    ]
+  ],
+  "calculator": [
+    "Productivity",
+    [
+      "count",
+      "calculating machine"
+    ]
+  ],
+  "chart-bar": [
+    "Productivity",
+    [
+      "statistics",
+      "analytics",
+      "diagram",
+      "graph"
+    ]
+  ],
+  "table": [
+    "Productivity",
+    [
+      "spreadsheet",
+      "grid"
+    ]
+  ],
+  "settings": [
+    "System",
+    [
+      "cog",
+      "edit",
+      "gear",
+      "preferences"
+    ]
+  ],
+  "cpu": [
+    "System",
+    [
+      "processor",
+      "cores",
+      "technology",
+      "computer",
+      "chip",
+      "circuit",
+      "memory",
+      "ram",
+      "specs",
+      "gigahertz",
+      "ghz"
+    ]
+  ],
+  "monitor": [
+    "System",
+    [
+      "tv",
+      "screen",
+      "display",
+      "virtual machine",
+      "vm"
+    ]
+  ],
+  "power": [
+    "System",
+    [
+      "on",
+      "off",
+      "device",
+      "switch",
+      "toggle",
+      "binary",
+      "boolean",
+      "reboot",
+      "restart",
+      "button",
+      "keyboard",
+      "troubleshoot"
+    ]
+  ],
+  "hard-drive": [
+    "System",
+    [
+      "computer",
+      "server",
+      "memory",
+      "data",
+      "ssd",
+      "disk",
+      "hard disk"
+    ]
+  ],
+  "memory-stick": [
+    "System",
+    [
+      "ram",
+      "random access",
+      "technology",
+      "computer",
+      "chip",
+      "circuit",
+      "specs",
+      "capacity",
+      "gigabytes",
+      "gb"
+    ]
+  ],
+  "battery": [
+    "System",
+    [
+      "power",
+      "electricity",
+      "energy",
+      "accumulator",
+      "charge"
+    ]
+  ],
+  "bluetooth": [
+    "System",
+    [
+      "wireless"
+    ]
+  ],
+  "keyboard": [
+    "System",
+    [
+      "layout",
+      "spell",
+      "settings",
+      "mouse"
+    ]
+  ],
+  "mouse": [
+    "System",
+    [
+      "device",
+      "scroll",
+      "click"
+    ]
+  ],
+  "printer": [
+    "System",
+    [
+      "fax",
+      "office",
+      "device"
+    ]
+  ],
+  "usb": [
+    "System",
+    [
+      "universal",
+      "serial",
+      "bus",
+      "controller",
+      "connector",
+      "interface"
+    ]
+  ],
+  "lock": [
+    "System",
+    [
+      "security",
+      "password",
+      "secure",
+      "admin"
+    ]
+  ],
+  "key": [
+    "System",
+    [
+      "password",
+      "login",
+      "authentication",
+      "secure",
+      "unlock",
+      "keychain",
+      "key ring",
+      "fob"
+    ]
+  ],
+  "shield": [
+    "System",
+    [
+      "cybersecurity",
+      "secure",
+      "safety",
+      "protection",
+      "guardian",
+      "armored",
+      "armoured",
+      "defense",
+      "defence",
+      "defender",
+      "block",
+      "threat",
+      "prevention",
+      "antivirus",
+      "vigilance",
+      "vigilant",
+      "detection",
+      "scan",
+      "find",
+      "strength",
+      "strong",
+      "tough",
+      "invincible",
+      "invincibility",
+      "invulnerable",
+      "undamaged",
+      "audit",
+      "admin",
+      "verification",
+      "crest",
+      "bravery",
+      "knight",
+      "foot soldier",
+      "infantry",
+      "trooper",
+      "pawn",
+      "battle",
+      "war",
+      "military",
+      "army",
+      "cadet",
+      "scout"
+    ]
+  ],
+  "user": [
+    "System",
+    [
+      "person",
+      "account",
+      "contact"
+    ]
+  ],
+  "users": [
+    "System",
+    [
+      "group",
+      "people"
+    ]
+  ],
+  "wrench": [
+    "System",
+    [
+      "account",
+      "settings",
+      "spanner",
+      "diy",
+      "toolbox",
+      "build",
+      "construction"
+    ]
+  ],
+  "refresh-cw": [
+    "System",
+    [
+      "rotate",
+      "reload",
+      "rerun",
+      "synchronise",
+      "synchronize",
+      "arrows",
+      "circular",
+      "cycle"
+    ]
+  ],
+  "sliders-horizontal": [
+    "System",
+    [
+      "settings",
+      "filters",
+      "controls"
+    ]
+  ],
+  "star": [
+    "General",
+    [
+      "bookmark",
+      "favorite",
+      "like",
+      "review",
+      "rating"
+    ]
+  ],
+  "heart": [
+    "General",
+    [
+      "like",
+      "love",
+      "emotion",
+      "suit",
+      "playing",
+      "cards"
+    ]
+  ],
+  "rocket": [
+    "General",
+    [
+      "release",
+      "boost",
+      "launch",
+      "space",
+      "version"
+    ]
+  ],
+  "gamepad-2": [
+    "General",
+    [
+      "console"
+    ]
+  ],
+  "house": [
+    "General",
+    [
+      "home",
+      "living",
+      "building",
+      "residence",
+      "architecture"
+    ]
+  ],
+  "zap": [
+    "General",
+    [
+      "flash",
+      "camera",
+      "lightning",
+      "electricity",
+      "energy"
+    ]
+  ],
+  "sun": [
+    "General",
+    [
+      "brightness",
+      "weather",
+      "light",
+      "summer"
+    ]
+  ],
+  "moon": [
+    "General",
+    [
+      "dark",
+      "night"
+    ]
+  ],
+  "coffee": [
+    "General",
+    [
+      "drink",
+      "cup",
+      "mug",
+      "tea",
+      "cafe",
+      "hot",
+      "beverage"
+    ]
+  ],
+  "shopping-cart": [
+    "General",
+    [
+      "trolley",
+      "cart",
+      "basket",
+      "e-commerce",
+      "store",
+      "purchase",
+      "products",
+      "items",
+      "ingredients"
+    ]
+  ],
+  "map-pin": [
+    "General",
+    [
+      "location",
+      "waypoint",
+      "marker",
+      "drop"
+    ]
+  ],
+  "flag": [
+    "General",
+    [
+      "report"
+    ]
+  ],
+  "bell": [
+    "General",
+    [
+      "alarm",
+      "notification",
+      "sound",
+      "reminder"
+    ]
+  ],
+  "search": [
+    "General",
+    [
+      "find",
+      "scan",
+      "magnifier",
+      "magnifying glass"
+    ]
+  ],
+  "palette": [
+    "General",
+    [
+      "colors",
+      "colours",
+      "theme",
+      "scheme",
+      "paint",
+      "watercolor",
+      "watercolour",
+      "artist"
+    ]
+  ],
+  "lightbulb": [
+    "General",
+    [
+      "idea",
+      "bright",
+      "lights"
+    ]
+  ],
+  "gift": [
+    "General",
+    [
+      "present",
+      "box",
+      "birthday",
+      "party"
+    ]
+  ],
+  "box": [
+    "General",
+    [
+      "cube",
+      "package",
+      "container",
+      "storage",
+      "geometry",
+      "3d",
+      "isometric"
+    ]
+  ],
+  "car": [
+    "General",
+    [
+      "vehicle",
+      "drive",
+      "trip",
+      "journey"
+    ]
+  ],
+  "plane": [
+    "General",
+    [
+      "plane",
+      "trip",
+      "airplane"
+    ]
+  ]
+}
