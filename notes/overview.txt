@@ -1,0 +1,28 @@
+Project Overview.txt
+
+Python PYQT6 app for organizing custom desktops
+
+Techstack
+- Python
+- PyQt6, with Pyqss for clean formatting
+- Subprocess module for invoking cmds
+- SQLite
+
+Requirements
+- GUI that opens and renders a 6x6 grid of shortcuts. The grid's amount changes with scaling. If there are more icons at a specific page then can be rendered, we support carets to mvoe left and right otadditional pages.
+- The shortcuts will have directory-based hierarchy, meaning some shortcuts can instead be "folders" in which other shortcuts are stored. We'll use parent-child IDs to maintain this relationship.
+- Shortcut types:
+	Shortcut - A valid shortcut that when the user clicks, it runs an OS cmd on their computer as user
+	Folder - A folder that when clicked, it still renders the same GUI but now renders a "sublevel" of shortcuts stored.
+- Shortcuts store bash cmds, that are ran when the user clicks on them, ifthe shortcut is not a folder.
+- In the top right there will be 2 buttons
+	- A plus button, for adding new shortcuts manually
+		- When pressed, it opens a modal that has a fields for a label. There is also an img preview rendered to the left of the icon to be used, as well as a file explorer button below it to specify a different image to render for the shortcut. BElow the label field is a switch for shortcut or folder. If shortcut, the user can speciy a bash cmd which is parsed for validity. If folder, no cmd. Modal has 'create' button.
+	- A settings button
+		- This opens a modal for configuring the app. Here the user can specify a specific "directory-hierarchy" path that they want to be opened by default.
+
+
+
+
+
+

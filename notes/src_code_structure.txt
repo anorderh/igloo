@@ -1,0 +1,22 @@
+
+python project will be:
+
+src/pc_home
+    db/
+        entities/
+            shortcut.py
+        db.py
+    gui/
+        pages/
+        modals/
+        components/
+        [I'm not picky here, just defining wat may be needed]
+    app/
+        render.py
+        config.py, for tracking configs
+    main.py
+        runs app
+    utils/
+        [any needed utils]
+
+THe pc_Home package will have module script that runs main.py, which creates everything needed, etc.

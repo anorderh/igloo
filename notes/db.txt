@@ -1,0 +1,17 @@
+
+DB
+
+Shortcut
+    id: int
+    label
+    type:
+        Shortcut vs Folder
+    cmd: Optional[str]
+    parent_shortcut_id: Optional[int]
+
+
+We'll store this in SQLite
+We'll use sqlmodel for referencing these via ORM.
+Ratherthan sqlalchemy, we'll just make a python class responsibel for getting this. Maybe like db.python
+
+We'll also need to maintain an app structure to store this.
