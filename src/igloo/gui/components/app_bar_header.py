@@ -2,7 +2,7 @@ from PyQt6.QtCore import Qt
 from PyQt6.QtGui import QIcon
 from PyQt6.QtWidgets import QHBoxLayout, QLabel, QVBoxLayout, QWidget
 
-from pc_home.gui.theme import STYLES
+from igloo.gui.theme import STYLES
 
 
 class AppBarHeader(QWidget):

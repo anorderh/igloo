@@ -2,9 +2,9 @@ from PyQt6.QtCore import QSize, Qt, QTimer, pyqtSignal
 from PyQt6.QtGui import QIcon, QPixmap
 from PyQt6.QtWidgets import QMenu, QToolButton, QWidget
 
-from pc_home.db.entities import Shortcut
-from pc_home.gui.theme import default_icon
-from pc_home.pathes import ASSETS_DIR
+from igloo.db.entities import Shortcut
+from igloo.gui.theme import default_icon
+from igloo.pathes import ASSETS_DIR
 
 
 class ShortcutTile(QToolButton):

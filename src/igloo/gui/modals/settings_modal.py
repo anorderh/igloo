@@ -1,7 +1,7 @@
 from PyQt6.QtWidgets import QComboBox, QDialog, QDialogButtonBox, QFormLayout, QMessageBox
 from yaml import YAMLError
 
-from pc_home.app.shortcuts import ShortcutManager
+from igloo.app.shortcuts import ShortcutManager
 
 
 class SettingsModal(QDialog):

@@ -1,7 +1,7 @@
 from PyQt6.QtCore import QSize, Qt, pyqtSignal
 from PyQt6.QtWidgets import QHBoxLayout, QToolButton, QWidget
 
-from pc_home.gui.theme import icon
+from igloo.gui.theme import icon
 from .app_bar_header import AppBarHeader
 
 

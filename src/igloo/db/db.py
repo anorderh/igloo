@@ -3,7 +3,7 @@ from pathlib import Path
 from sqlalchemy import event
 from sqlmodel import Session, SQLModel, create_engine
 
-from pc_home.pathes import DB_PATH
+from igloo.pathes import DB_PATH
 
 from .entities import Shortcut  # Register the table with SQLModel.metadata.
 

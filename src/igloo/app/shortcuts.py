@@ -1,8 +1,8 @@
 import subprocess
 from sqlmodel import Session, select
-from pc_home.app.config import Config
-from pc_home.db import Database
-from pc_home.db.entities import Shortcut, ShortcutType
+from igloo.app.config import Config
+from igloo.db import Database
+from igloo.db.entities import Shortcut, ShortcutType
 
 
 def validate_command(command: str) -> None:

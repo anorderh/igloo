@@ -4,7 +4,7 @@ from tempfile import NamedTemporaryFile
 
 import yaml
 
-from pc_home.pathes import CONFIG_PATH
+from igloo.pathes import CONFIG_PATH
 
 
 @dataclass

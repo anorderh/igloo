@@ -5,8 +5,8 @@ from PyQt6.QtWidgets import (
     QFrame, QHBoxLayout, QLabel, QScrollArea, QWidget,
 )
 
-from pc_home.db.entities import Shortcut
-from pc_home.gui.theme import icon
+from igloo.db.entities import Shortcut
+from igloo.gui.theme import icon
 
 
 class Breadcrumb(QWidget):

@@ -6,14 +6,14 @@ from sqlmodel import select
 from sqlalchemy.exc import SQLAlchemyError
 from yaml import YAMLError
 
-from pc_home.app.config import Config
-from pc_home.app.shortcuts import ShortcutManager
-from pc_home.db import Database
-from pc_home.db.entities import Shortcut, ShortcutType
-from pc_home.gui.components.app_bar import AppBar
-from pc_home.gui.components.app_container import AppContainer
-from pc_home.gui.modals.settings_modal import SettingsModal
-from pc_home.gui.modals.shortcut_modal import ShortcutModal
+from igloo.app.config import Config
+from igloo.app.shortcuts import ShortcutManager
+from igloo.db import Database
+from igloo.db.entities import Shortcut, ShortcutType
+from igloo.gui.components.app_bar import AppBar
+from igloo.gui.components.app_container import AppContainer
+from igloo.gui.modals.settings_modal import SettingsModal
+from igloo.gui.modals.shortcut_modal import ShortcutModal
 
 
 class MainWindow(QMainWindow):

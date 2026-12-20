@@ -4,7 +4,7 @@ from PyQt6.QtCore import QDir, QEvent, QObject, Qt
 from PyQt6.QtGui import QColor, QIcon, QPalette
 from PyQt6.QtWidgets import QAbstractButton, QApplication
 
-from pc_home.db.entities import ShortcutType
+from igloo.db.entities import ShortcutType
 
 STYLES = Path(__file__).parent / "styles"
 

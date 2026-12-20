@@ -9,10 +9,10 @@ from PyQt6.QtWidgets import (
 from sqlalchemy.exc import SQLAlchemyError
 from yaml import YAMLError
 
-from pc_home.app.shortcuts import ShortcutManager, within
-from pc_home.db.entities import Shortcut, ShortcutType
-from pc_home.pathes import ASSETS_DIR
-from pc_home.gui.theme import default_icon
+from igloo.app.shortcuts import ShortcutManager, within
+from igloo.db.entities import Shortcut, ShortcutType
+from igloo.pathes import ASSETS_DIR
+from igloo.gui.theme import default_icon
 
 
 class ShortcutModal(QDialog):

@@ -4,8 +4,8 @@ from PyQt6.QtCore import QMimeData, Qt, QTimer, pyqtSignal
 from PyQt6.QtGui import QDrag, QResizeEvent
 from PyQt6.QtWidgets import QLabel, QToolButton, QWidget
 
-from pc_home.db.entities import Shortcut
-from pc_home.gui.theme import icon
+from igloo.db.entities import Shortcut
+from igloo.gui.theme import icon
 from .shortcut_tile import ShortcutTile
 
 
