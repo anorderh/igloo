@@ -4,3 +4,6 @@
 # Paths begin with "/" and refer to folders in the launcher's shortcut hierarchy.
 # Use "/" for the root (default) or a nested path such as "/Work/Projects".
 starting_path: "/"
+
+# Tile size options are small, medium and large.
+tile_size: medium

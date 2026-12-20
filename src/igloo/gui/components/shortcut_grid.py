@@ -15,12 +15,10 @@ class ShortcutGrid(QWidget):
     edit_requested = pyqtSignal(object)
     delete_requested = pyqtSignal(object)
     GUTTER = 36
-    CELL_WIDTH = ShortcutTile.WIDTH + 8
-    CELL_HEIGHT = ShortcutTile.HEIGHT + 8
+    SPACING = 8
 
     def __init__(self, parent: QWidget | None = None):
         super().__init__(parent)
-        self.setMinimumSize(2 * self.GUTTER + self.CELL_WIDTH, self.CELL_HEIGHT)
         self.shortcuts: list[Shortcut] = []
         self.tiles: list[ShortcutTile] = []
         self.page = 0
@@ -38,6 +36,18 @@ class ShortcutGrid(QWidget):
         self._turn = QTimer(self, singleShot=True, interval=600)
         self._turn.timeout.connect(self._turn_page)
         self._direction = 0
+        self.tile_size = ""
+        self.set_tile_size("medium")
+
+    def set_tile_size(self, size: str) -> None:
+        if size == self.tile_size:
+            return
+        width, height, _ = ShortcutTile.SIZES[size]
+        self.tile_size = size
+        self.cell_width = width + self.SPACING
+        self.cell_height = height + self.SPACING
+        self.setMinimumSize(2 * self.GUTTER + self.cell_width, self.cell_height)
+        self._layout_tiles(rebuild=True)
 
     def _caret(self, arrow: Qt.ArrowType, label: str, step: int) -> QToolButton:
         button = QToolButton(self)
@@ -66,15 +76,18 @@ class ShortcutGrid(QWidget):
 
     def resizeEvent(self, event: QResizeEvent) -> None:
         super().resizeEvent(event)
+        self._layout_tiles()
+
+    def _layout_tiles(self, rebuild: bool = False) -> None:
         first = self.page * self.capacity
         old_capacity = self.capacity
-        self.columns = max(1, (self.width() - 2 * self.GUTTER) // self.CELL_WIDTH)
-        self.rows = max(1, self.height() // self.CELL_HEIGHT)
+        self.columns = max(1, (self.width() - 2 * self.GUTTER) // self.cell_width)
+        self.rows = max(1, self.height() // self.cell_height)
         self.page = first // self.capacity
         self.empty.setGeometry(self.rect())
         for button, x in ((self.previous, 0), (self.next, self.width() - self.GUTTER)):
             button.setGeometry(x, (self.height() - 48) // 2, self.GUTTER, 48)
-        if self.capacity != old_capacity or not self.tiles:
+        if rebuild or self.capacity != old_capacity or not self.tiles:
             self._render_page()
         else:
             self._position_tiles()
@@ -90,7 +103,7 @@ class ShortcutGrid(QWidget):
         self.previous.setVisible(start > 0)
         self.next.setVisible(end < len(self.shortcuts))
         for shortcut in self.shortcuts[start:end]:
-            tile = ShortcutTile(shortcut, self)
+            tile = ShortcutTile(shortcut, self, self.tile_size)
             tile.drag_requested.connect(self._drag)
             tile.edit_requested.connect(self.edit_requested)
             tile.delete_requested.connect(self.delete_requested)
@@ -100,13 +113,13 @@ class ShortcutGrid(QWidget):
 
     def _position_tiles(self) -> None:
         rows = (len(self.tiles) + self.columns - 1) // self.columns
-        top = (self.height() - rows * self.CELL_HEIGHT) // 2
+        top = (self.height() - rows * self.cell_height) // 2
         for index, tile in enumerate(self.tiles):
             row, column = divmod(index, self.columns)
             count = min(self.columns, len(self.tiles) - row * self.columns)
-            left = (self.width() - count * self.CELL_WIDTH) // 2
-            x = left + column * self.CELL_WIDTH + (self.CELL_WIDTH - tile.width()) // 2
-            y = top + row * self.CELL_HEIGHT + (self.CELL_HEIGHT - tile.height()) // 2
+            left = (self.width() - count * self.cell_width) // 2
+            x = left + column * self.cell_width + (self.cell_width - tile.width()) // 2
+            y = top + row * self.cell_height + (self.cell_height - tile.height()) // 2
             tile.move(x, y)
             tile.show()
 

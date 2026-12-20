@@ -1,6 +1,7 @@
 from PyQt6.QtWidgets import QCheckBox, QComboBox, QDialog, QDialogButtonBox, QFormLayout, QMessageBox
 from yaml import YAMLError
 
+from igloo.app.config import TILE_SIZES
 from igloo.app.shortcuts import ShortcutManager
 
 
@@ -18,6 +19,11 @@ class SettingsModal(QDialog):
         self.folder.addItems([folder.path for folder in manager.folders()])
         self.folder.setCurrentText(self.config.starting_path.rstrip("/") or "/")
         layout.addRow("Startup folder", self.folder)
+        self.tile_size = QComboBox()
+        for size in TILE_SIZES:
+            self.tile_size.addItem(size.capitalize(), size)
+        self.tile_size.setCurrentIndex(self.tile_size.findData(self.config.tile_size))
+        layout.addRow("Tile size", self.tile_size)
         self.autostart = QCheckBox("Start Igloo at login")
         self.autostart.setChecked(self.config.is_autostart_enabled())
         layout.addRow("Autostart", self.autostart)
@@ -29,10 +35,10 @@ class SettingsModal(QDialog):
 
     def accept(self):
         try:
-            self.config.save_starting_path(self.folder.currentText())
             enabled = self.autostart.isChecked()
             if enabled != self.config.is_autostart_enabled():
                 self.config.set_autostart(enabled)
+            self.config.save_settings(self.folder.currentText(), self.tile_size.currentData())
         except (OSError, ValueError, YAMLError) as error:
             QMessageBox.warning(self, "Could not save settings", str(error))
             return

@@ -12,25 +12,30 @@ class ShortcutTile(QToolButton):
     drag_requested = pyqtSignal(object)
     edit_requested = pyqtSignal(object)
     delete_requested = pyqtSignal(object)
-    WIDTH = 128
-    HEIGHT = 96
+    # Width, height and square icon size in logical pixels.
+    SIZES = {
+        "small": (104, 80, 40),
+        "medium": (128, 96, 56),
+        "large": (160, 120, 80),
+    }
 
-    def __init__(self, shortcut: Shortcut, parent: QWidget):
+    def __init__(self, shortcut: Shortcut, parent: QWidget, size: str = "medium"):
         super().__init__(parent)
         self.shortcut = shortcut
         self._held = False
         self._hold = QTimer(self, singleShot=True, interval=400)
         self._hold.timeout.connect(self._start_drag)
-        self.setFixedSize(self.WIDTH, self.HEIGHT)
+        width, height, icon_size = self.SIZES[size]
+        self.setFixedSize(width, height)
         self.setToolButtonStyle(Qt.ToolButtonStyle.ToolButtonTextUnderIcon)
         self.setObjectName("shortcutTile")
-        self.setIconSize(QSize(56, 56))
+        self.setIconSize(QSize(icon_size, icon_size))
         self.setIcon(self._load_icon())
         self.setAccessibleName(shortcut.label)
         self.setToolTip(shortcut.label)
         self.ensurePolished()
         label = self.fontMetrics().elidedText(
-            shortcut.label, Qt.TextElideMode.ElideRight, self.WIDTH - 22
+            shortcut.label, Qt.TextElideMode.ElideRight, width - 22
         )
         self.setText(label.replace("&", "&&"))
 
