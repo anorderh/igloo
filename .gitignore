@@ -53,3 +53,7 @@ htmlcov/
 
 # PC home dev deloyment.
 dev/
+
+# Linux build folders.
+/build/
+/dist/

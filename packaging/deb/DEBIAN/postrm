@@ -1,0 +1,13 @@
+#!/bin/sh
+set -eu
+
+case "$1" in
+    remove|purge)
+        if [ -d /opt/igloo ] && [ ! -L /opt/igloo ] && [ "$(stat -c %u /opt/igloo)" = 0 ]; then
+            if [ -d /opt/igloo/venv ] && [ "$(stat -c %u /opt/igloo/venv)" = 0 ]; then
+                rm -rf /opt/igloo/venv
+            fi
+            rmdir --ignore-fail-on-non-empty /opt/igloo
+        fi
+        ;;
+esac

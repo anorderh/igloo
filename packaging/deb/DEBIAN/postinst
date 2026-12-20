@@ -1,0 +1,16 @@
+#!/bin/sh
+set -eu
+
+[ "$1" = configure ] || exit 0
+
+# Never run pip as root from a user-controlled environment.
+for dir in /opt/igloo /opt/igloo/venv; do
+    if [ -L "$dir" ] || { [ -e "$dir" ] && [ "$(stat -c %u "$dir")" != 0 ]; }; then
+        echo "Expected a root-owned directory at $dir" >&2
+        exit 1
+    fi
+done
+
+/usr/bin/python3 -m venv --system-site-packages /opt/igloo/venv
+/opt/igloo/venv/bin/python -m pip install \
+    /opt/igloo/igloo-@VERSION@-py3-none-any.whl
