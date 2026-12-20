@@ -4,7 +4,7 @@ from PyQt6.QtCore import Qt
 from PyQt6.QtGui import QPixmap
 from PyQt6.QtWidgets import (
     QComboBox, QDialog, QDialogButtonBox, QFileDialog, QFormLayout, QHBoxLayout,
-    QLabel, QLineEdit, QMessageBox, QPlainTextEdit, QPushButton, QStyle, QVBoxLayout,
+    QLabel, QLineEdit, QMessageBox, QPlainTextEdit, QPushButton, QVBoxLayout,
 )
 from sqlalchemy.exc import SQLAlchemyError
 from yaml import YAMLError
@@ -12,6 +12,7 @@ from yaml import YAMLError
 from pc_home.app.shortcuts import ShortcutManager, within
 from pc_home.db.entities import Shortcut, ShortcutType
 from pc_home.pathes import ASSETS_DIR
+from pc_home.gui.theme import default_icon
 
 
 class ShortcutModal(QDialog):
@@ -21,9 +22,12 @@ class ShortcutModal(QDialog):
         self.manager = manager
         self.item = item
         self.setWindowTitle("Edit item" if item else "Create shortcut or folder")
-        self.setMinimumWidth(480)
+        self.setMinimumWidth(540)
         layout = QVBoxLayout(self)
+        layout.setContentsMargins(20, 20, 20, 20)
+        layout.setSpacing(18)
         body = QHBoxLayout()
+        body.setSpacing(20)
         layout.addLayout(body)
         icons = QVBoxLayout()
         body.addLayout(icons)
@@ -39,6 +43,7 @@ class ShortcutModal(QDialog):
         icons.addStretch()
 
         form = QFormLayout()
+        form.setSpacing(12)
         body.addLayout(form, 1)
         self.label = QLineEdit(item.label if item else "")
         self.kind = QComboBox()
@@ -85,10 +90,8 @@ class ShortcutModal(QDialog):
         if image.isNull() and self.icon_path:
             image = QPixmap(str(ASSETS_DIR / self.icon_path))
         if image.isNull():
-            style = QStyle.StandardPixmap
-            image = self.style().standardIcon(
-                style.SP_DirIcon if folder else style.SP_FileIcon
-            ).pixmap(72, 72)
+            kind = ShortcutType.FOLDER if folder else ShortcutType.SHORTCUT
+            image = default_icon(kind).pixmap(72, 72)
         self.preview.setPixmap(image.scaled(
             72, 72, Qt.AspectRatioMode.KeepAspectRatio, Qt.TransformationMode.SmoothTransformation
         ))

@@ -11,6 +11,8 @@ class SettingsModal(QDialog):
         self.setWindowTitle("Settings")
         self.setMinimumWidth(360)
         layout = QFormLayout(self)
+        layout.setContentsMargins(20, 20, 20, 20)
+        layout.setSpacing(18)
         self.folder = QComboBox()
         self.folder.addItem("/")
         self.folder.addItems([folder.path for folder in manager.folders()])

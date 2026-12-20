@@ -2,9 +2,10 @@ from collections.abc import Sequence
 
 from PyQt6.QtCore import QMimeData, Qt, QTimer, pyqtSignal
 from PyQt6.QtGui import QDrag, QResizeEvent
-from PyQt6.QtWidgets import QLabel, QRubberBand, QToolButton, QWidget
+from PyQt6.QtWidgets import QLabel, QToolButton, QWidget
 
 from pc_home.db.entities import Shortcut
+from pc_home.gui.theme import icon
 from .shortcut_tile import ShortcutTile
 
 
@@ -15,7 +16,7 @@ class ShortcutGrid(QWidget):
     delete_requested = pyqtSignal(object)
     GUTTER = 36
     CELL_WIDTH = ShortcutTile.WIDTH + 8
-    CELL_HEIGHT = ShortcutTile.HEIGHT + 12
+    CELL_HEIGHT = ShortcutTile.HEIGHT + 8
 
     def __init__(self, parent: QWidget | None = None):
         super().__init__(parent)
@@ -25,11 +26,15 @@ class ShortcutGrid(QWidget):
         self.page = 0
         self.columns = self.rows = 1
         self.empty = QLabel("No shortcuts", self)
+        self.empty.setObjectName("empty")
         self.empty.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.previous = self._caret(Qt.ArrowType.LeftArrow, "Previous page", -1)
         self.next = self._caret(Qt.ArrowType.RightArrow, "Next page", 1)
         self.setAcceptDrops(True)
-        self._target = QRubberBand(QRubberBand.Shape.Rectangle, self)
+        self._target = QWidget(self)
+        self._target.setObjectName("dropTarget")
+        self._target.setAttribute(Qt.WidgetAttribute.WA_TransparentForMouseEvents)
+        self._target.hide()
         self._turn = QTimer(self, singleShot=True, interval=600)
         self._turn.timeout.connect(self._turn_page)
         self._direction = 0
@@ -39,7 +44,7 @@ class ShortcutGrid(QWidget):
         button.setArrowType(arrow)
         button.setAccessibleName(label)
         button.setToolTip(label)
-        button.setAutoRaise(True)
+        button.setObjectName("caret")
         button.clicked.connect(lambda: self._change_page(step))
         return button
 
@@ -94,13 +99,15 @@ class ShortcutGrid(QWidget):
         self._position_tiles()
 
     def _position_tiles(self) -> None:
-        # Keep a partial page aligned with the same cells as a full page.
-        width = self.width() - 2 * self.GUTTER
+        rows = (len(self.tiles) + self.columns - 1) // self.columns
+        top = (self.height() - rows * self.CELL_HEIGHT) // 2
         for index, tile in enumerate(self.tiles):
             row, column = divmod(index, self.columns)
-            x = self.GUTTER + int((column + 0.5) * width / self.columns)
-            y = int((row + 0.5) * self.height() / self.rows)
-            tile.move(x - tile.width() // 2, y - tile.height() // 2)
+            count = min(self.columns, len(self.tiles) - row * self.columns)
+            left = (self.width() - count * self.CELL_WIDTH) // 2
+            x = left + column * self.CELL_WIDTH + (self.CELL_WIDTH - tile.width()) // 2
+            y = top + row * self.CELL_HEIGHT + (self.CELL_HEIGHT - tile.height()) // 2
+            tile.move(x, y)
             tile.show()
 
     def _drag(self, tile: ShortcutTile) -> None:
@@ -113,6 +120,7 @@ class ShortcutGrid(QWidget):
         drag.setMimeData(mime)
         drag.setPixmap(tile.grab())
         drag.setHotSpot(tile.rect().center())
+        drag.setDragCursor(icon("closed-hand").pixmap(24, 24), Qt.DropAction.MoveAction)
         self._destination = None
         drag.exec(Qt.DropAction.MoveAction)
         drag.deleteLater()
@@ -128,14 +136,17 @@ class ShortcutGrid(QWidget):
             event.acceptProposedAction()
 
     def _slot_at(self, pos) -> int | None:
-        width = self.width() - 2 * self.GUTTER
-        x = pos.x() - self.GUTTER
-        if not (0 <= x < width and 0 <= pos.y() < self.height()):
+        if not self.tiles or not self.rect().contains(pos):
             return None
-        column = x * self.columns // width
-        row = pos.y() * self.rows // self.height()
-        # Empty cells on the last page append to the folder.
-        return min(row * self.columns + column, len(self.tiles) - 1)
+        if not self.GUTTER <= pos.x() < self.width() - self.GUTTER:
+            return None
+
+        # Use actual tile centers so short rows and partial pages match the preview.
+        def distance(index):
+            delta = self.tiles[index].geometry().center() - pos
+            return delta.x() ** 2 + delta.y() ** 2
+
+        return min(range(len(self.tiles)), key=distance)
 
     def dragMoveEvent(self, event):
         if event.source() is not self:

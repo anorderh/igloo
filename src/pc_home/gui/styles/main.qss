@@ -1,0 +1,58 @@
+QWidget {
+    color: #f1f3f5;
+    font-size: 14px;
+}
+QMainWindow { background: #121417; }
+QWidget#appBar {
+    background: #191c21;
+    border-bottom: 1px solid #343a46;
+}
+#appTitle { font-size: 24px; font-weight: 700; margin-bottom: 4px }
+#appSubtitle { font-size: 14px; color: #9ca3af; }
+#breadcrumb QScrollArea, #breadcrumb QScrollArea > QWidget { background: transparent; }
+#breadcrumbs { background: transparent; font-size: 14px; font-weight: 600; }
+#empty { color: #9ca3af; }
+QToolButton, QPushButton, QComboBox, QLineEdit, QPlainTextEdit {
+    background: #22262d;
+    border: 1px solid #343a46;
+    border-radius: 8px;
+    padding: 7px 12px;
+}
+QToolButton, QPushButton { font-weight: 600; }
+QToolButton:hover, QPushButton:hover, QComboBox:hover {
+    background: #303641;
+    border-color: #566376;
+}
+QToolButton:pressed, QPushButton:pressed { background: #38475e; }
+QToolButton:focus, QPushButton:focus, QLineEdit:focus,
+QComboBox:focus, QPlainTextEdit:focus { border-color: #6096ff; }
+QToolButton#shortcutTile { border-radius: 12px; padding: 4px; font-weight: 500; }
+QToolButton#shortcutTile:hover { border-color: #6096ff; }
+QToolButton#caret { padding: 0; border-radius: 16px; }
+#dropTarget { background: rgba(96,150,255,45); border: 2px solid #91b7ff; border-radius: 12px; }
+#primary, QDialogButtonBox QPushButton:default {
+    background: #6096ff;
+    color: #101826;
+    border-color: #6096ff;
+}
+#primary:hover, QDialogButtonBox QPushButton:default:hover { background: #8ab1ff; }
+#primary:pressed, QDialogButtonBox QPushButton:default:pressed { background: #5084e8; }
+QPushButton#delete { background: #ab3541; border-color: #d95762; color: white; }
+QPushButton#delete:hover { background: #c13d4a; }
+QDialog { background: #191c21; }
+QLineEdit, QPlainTextEdit { background: #121417; padding: 8px; }
+QPlainTextEdit { font-family: monospace; }
+QMenu, QComboBox QAbstractItemView, QToolTip {
+    background: #22262d;
+    border: 1px solid #414856;
+    padding: 5px;
+}
+QMenu::item { padding: 7px 24px 7px 12px; border-radius: 5px; }
+QMenu::item:selected { background: #38475e; }
+QMenu#shortcutMenu::item:last { color: #ff959e; }
+QComboBox::drop-down { width: 24px; border: none; }
+QScrollBar:horizontal { background: transparent; height: 6px; margin: 0; }
+QScrollBar::handle:horizontal { background: #485365; border-radius: 3px; min-width: 24px; }
+QScrollBar::add-line:horizontal, QScrollBar::sub-line:horizontal { width: 0; }
+QScrollBar::add-page:horizontal, QScrollBar::sub-page:horizontal { background: transparent; }
+QComboBox::down-arrow { image: url(pchome:down.svg); width: 14px; height: 14px; }

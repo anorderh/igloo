@@ -1,8 +1,9 @@
 from PyQt6.QtCore import QSize, Qt, QTimer, pyqtSignal
 from PyQt6.QtGui import QIcon, QPixmap
-from PyQt6.QtWidgets import QMenu, QStyle, QToolButton, QWidget
+from PyQt6.QtWidgets import QMenu, QToolButton, QWidget
 
-from pc_home.db.entities import Shortcut, ShortcutType
+from pc_home.db.entities import Shortcut
+from pc_home.gui.theme import default_icon
 from pc_home.pathes import ASSETS_DIR
 
 
@@ -22,13 +23,14 @@ class ShortcutTile(QToolButton):
         self._hold.timeout.connect(self._start_drag)
         self.setFixedSize(self.WIDTH, self.HEIGHT)
         self.setToolButtonStyle(Qt.ToolButtonStyle.ToolButtonTextUnderIcon)
-        self.setAutoRaise(True)
+        self.setObjectName("shortcutTile")
         self.setIconSize(QSize(56, 56))
         self.setIcon(self._load_icon())
         self.setAccessibleName(shortcut.label)
         self.setToolTip(shortcut.label)
+        self.ensurePolished()
         label = self.fontMetrics().elidedText(
-            shortcut.label, Qt.TextElideMode.ElideRight, self.WIDTH - 16
+            shortcut.label, Qt.TextElideMode.ElideRight, self.WIDTH - 22
         )
         self.setText(label.replace("&", "&&"))
 
@@ -67,13 +69,11 @@ class ShortcutTile(QToolButton):
             if not image.isNull():
                 return QIcon(image)
 
-        standard = QStyle.StandardPixmap
-        if self.shortcut.type == ShortcutType.FOLDER:
-            return self.style().standardIcon(standard.SP_DirIcon)
-        return self.style().standardIcon(standard.SP_FileIcon)
+        return default_icon(self.shortcut.type)
 
     def contextMenuEvent(self, event) -> None:
         menu = QMenu(self)
+        menu.setObjectName("shortcutMenu")
         edit = menu.addAction("Edit")
         delete = menu.addAction("Delete")
         chosen = menu.exec(event.globalPos())

@@ -11,7 +11,7 @@ from pc_home.app.shortcuts import ShortcutManager
 from pc_home.db import Database
 from pc_home.db.entities import Shortcut, ShortcutType
 from pc_home.gui.components.app_bar import AppBar
-from pc_home.gui.components.shortcut_grid import ShortcutGrid
+from pc_home.gui.components.app_container import AppContainer
 from pc_home.gui.modals.settings_modal import SettingsModal
 from pc_home.gui.modals.shortcut_modal import ShortcutModal
 
@@ -22,20 +22,21 @@ class MainWindow(QMainWindow):
         self.db = db
         self.config = config
         self.manager = ShortcutManager(db, config)
-        self.setWindowTitle("PC Home")
-        self.resize(900, 700)
+        self.setWindowTitle("Igloo")
+        self.resize(900, 760)
 
         content = QWidget()
         layout = QVBoxLayout(content)
         layout.setContentsMargins(0, 0, 0, 0)
         layout.setSpacing(0)
         self.app_bar = AppBar()
-        self.grid = ShortcutGrid()
+        self.container = AppContainer()
+        self.grid = self.container.grid
         layout.addWidget(self.app_bar)
-        layout.addWidget(self.grid, 1)
+        layout.addWidget(self.container, 1)
         self.setCentralWidget(content)
 
-        self.app_bar.navigate_requested.connect(self.load_folder)
+        self.container.breadcrumb.navigate_requested.connect(self.load_folder)
         self.app_bar.create_requested.connect(self._edit)
         self.app_bar.settings_requested.connect(self._settings)
         self.grid.edit_requested.connect(self._edit)
@@ -102,7 +103,7 @@ class MainWindow(QMainWindow):
 
         self.current_folder_id = folder_id
         self.folders = folders[::-1]
-        self.app_bar.set_path(self.folders)
+        self.container.breadcrumb.set_path(self.folders)
         self.grid.set_shortcuts(children, page)
 
     def _edit(self, item: Shortcut | None = None) -> None:
@@ -121,8 +122,17 @@ class MainWindow(QMainWindow):
         if item.type == ShortcutType.FOLDER:
             message += "\nAll nested shortcuts and folders will also be deleted."
         buttons = QMessageBox.StandardButton
-        if QMessageBox.warning(self, "Confirm deletion", message,
-                               buttons.Yes | buttons.Cancel, buttons.Cancel) != buttons.Yes:
+        dialog = QMessageBox(QMessageBox.Icon.Warning, "Confirm deletion", message,
+                             buttons.Yes | buttons.Cancel, self)
+        dialog.setDefaultButton(buttons.Cancel)
+        delete = dialog.button(buttons.Yes)
+        delete.setText("Delete")
+        delete.setObjectName("delete")
+        delete.style().unpolish(delete)
+        delete.style().polish(delete)
+        result = dialog.exec()
+        dialog.deleteLater()
+        if result != buttons.Yes:
             return
         try:
             self.manager.delete(item)
