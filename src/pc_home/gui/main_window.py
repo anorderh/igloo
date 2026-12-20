@@ -41,6 +41,7 @@ class MainWindow(QMainWindow):
         self.grid.edit_requested.connect(self._edit)
         self.grid.delete_requested.connect(self._delete)
         self.grid.activated.connect(self._activate)
+        self.grid.reorder_requested.connect(self._reorder)
         self.load_folder(self._starting_folder_id())
 
     def _starting_folder_id(self) -> int | None:
@@ -127,4 +128,13 @@ class MainWindow(QMainWindow):
             self.manager.delete(item)
         except (OSError, ValueError, SQLAlchemyError, YAMLError) as error:
             QMessageBox.warning(self, "Could not delete", str(error))
+        self.load_folder(self.current_folder_id, page=self.grid.page)
+
+    def _reorder(self, source: int, destination: int) -> None:
+        ids = [item.id for item in self.grid.shortcuts]
+        ids.insert(destination, ids.pop(source))
+        try:
+            self.manager.reorder(self.current_folder_id, ids)
+        except (SQLAlchemyError, ValueError) as error:
+            QMessageBox.warning(self, "Could not reorder shortcuts", str(error))
         self.load_folder(self.current_folder_id, page=self.grid.page)

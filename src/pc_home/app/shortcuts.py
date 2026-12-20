@@ -1,7 +1,5 @@
 import subprocess
-
 from sqlmodel import Session, select
-
 from pc_home.app.config import Config
 from pc_home.db import Database
 from pc_home.db.entities import Shortcut, ShortcutType
@@ -103,3 +101,15 @@ class ShortcutManager:
             old = item.path if item.type == ShortcutType.FOLDER else None
             session.delete(item)  # SQLite cascades to descendants.
             self._commit(session, old, None)
+
+    def reorder(self, parent_id: int | None, ordered_ids: list[int]) -> None:
+        with self.db.session() as session:
+            siblings = session.exec(
+                select(Shortcut).where(Shortcut.parent_shortcut_id == parent_id)
+            )
+            items = {item.id: item for item in siblings}
+            if len(ordered_ids) != len(items) or set(ordered_ids) != items.keys():
+                raise ValueError("The folder contents changed. Please try again.")
+            for order, item_id in enumerate(ordered_ids):
+                items[item_id].order = order
+            session.commit()
