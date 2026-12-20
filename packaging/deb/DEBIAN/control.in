@@ -4,5 +4,5 @@ Section: utils
 Priority: optional
 Architecture: all
 Maintainer: Anthony Norderhaug <anthony@norderhaug.org>
-Depends: python3, python3-venv, python3-pyqt6, libqt6svg6, qt6-image-formats-plugins
+Depends: python3, python3-venv, python3-pyqt6, libqt6svg6, qt6-image-formats-plugins, python3-pyqt6.qtsvg
 Description: Desktop launcher for organizing and opening shortcuts
