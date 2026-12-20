@@ -6,4 +6,4 @@ build-backend = "setuptools.build_meta"
 name = "pc_home"
 version = "0.1.0"
 description = ""
-dependencies = ["sqlmodel>=0.0.21"]
+dependencies = ["sqlmodel>=0.0.21", "PyQt6>=6", "PyYAML>=6"]
