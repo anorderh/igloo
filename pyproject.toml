@@ -3,13 +3,13 @@ requires = ["setuptools>=61.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "pc_home"
+name = "igloo"
 version = "0.1.0"
 description = ""
 dependencies = ["sqlmodel>=0.0.21", "PyQt6>=6", "PyYAML>=6"]
 
 [project.scripts]
-pc-home = "pc_home.main:production"
+igloo = "igloo.main:production"
 
 [tool.setuptools.package-data]
-"pc_home.gui" = ["styles/*.qss", "styles/*.svg", "styles/*.webp"]
+"igloo.gui" = ["styles/*.qss", "styles/*.svg", "styles/*.webp"]

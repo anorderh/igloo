@@ -1,7 +1,7 @@
 
 python project will be:
 
-src/pc_home
+src/igloo
     db/
         entities/
             shortcut.py
@@ -19,4 +19,4 @@ src/pc_home
     utils/
         [any needed utils]
 
-THe pc_Home package will have module script that runs main.py, which creates everything needed, etc.
+THe igloo package will have module script that runs main.py, which creates everything needed, etc.

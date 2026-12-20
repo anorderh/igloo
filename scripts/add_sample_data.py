@@ -3,7 +3,7 @@
 import sqlite3
 from pathlib import Path
 
-DB_PATH = Path(__file__).resolve().parents[1] / "dev" / "pc_home.db"
+DB_PATH = Path(__file__).resolve().parents[1] / "dev" / "igloo.db"
 
 
 def main() -> None:

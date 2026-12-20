@@ -5,15 +5,15 @@ from PyQt6.QtWidgets import QApplication
 
 
 def production() -> int:
-    os.environ["PC_HOME_PRODUCTION"] = "1"
+    os.environ["IGLOO_PRODUCTION"] = "1"
     return main()
 
 
 def main() -> int:
-    from pc_home.app.config import Config
-    from pc_home.db import Database
-    from pc_home.gui.main_window import MainWindow
-    from pc_home.gui.theme import apply_theme
+    from igloo.app.config import Config
+    from igloo.db import Database
+    from igloo.gui.main_window import MainWindow
+    from igloo.gui.theme import apply_theme
 
     app = QApplication(sys.argv)
     apply_theme(app)

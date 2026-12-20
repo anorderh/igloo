@@ -1,13 +1,13 @@
 I'm thinking:
 
-opt/pc_home
-opt/pc_home/pc_home.db, has entities
-opt/pc_home/config.yaml, has any config to be specified
-opt/pc_home/venv, has venv which gets built and pasted
-    the pc_home pkg will have a script in the source code that is main.py, that will run the app
-opt/pc_home/assets,
+opt/igloo
+opt/igloo/igloo.db, has entities
+opt/igloo/config.yaml, has any config to be specified
+opt/igloo/venv, has venv which gets built and pasted
+    the igloo pkg will have a script in the source code that is main.py, that will run the app
+opt/igloo/assets,
     this will be where all the custom pictures user specifies are uploaded and pathes maintained for icons.
-opt/pc_home/pc_home_img_path, img path specifying icon of .desktop file
+opt/igloo/igloo_img_path, img path specifying icon of .desktop file
 
 Artifacts:
     will have a .desktop file
