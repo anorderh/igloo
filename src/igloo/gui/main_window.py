@@ -43,6 +43,7 @@ class MainWindow(QMainWindow):
         self.grid.edit_requested.connect(self._edit)
         self.grid.delete_requested.connect(self._delete)
         self.grid.activated.connect(self._activate)
+        self.grid.move_into_folder_requested.connect(self._move_into_folder)
         self.grid.reorder_requested.connect(self._reorder)
         self.load_folder(self._starting_folder_id())
 
@@ -140,6 +141,14 @@ class MainWindow(QMainWindow):
             self.manager.delete(item)
         except (OSError, ValueError, SQLAlchemyError, YAMLError) as error:
             QMessageBox.warning(self, "Could not delete", str(error))
+        self.load_folder(self.current_folder_id, page=self.grid.page)
+
+    def _move_into_folder(self, item: Shortcut, folder: Shortcut) -> None:
+        try:
+            self.manager.save(item.id, folder.id, item.label, item.type,
+                              item.cmd or "", item.icon_path)
+        except (OSError, ValueError, SQLAlchemyError, YAMLError) as error:
+            QMessageBox.warning(self, "Could not move item", str(error))
         self.load_folder(self.current_folder_id, page=self.grid.page)
 
     def _reorder(self, source: int, destination: int) -> None:

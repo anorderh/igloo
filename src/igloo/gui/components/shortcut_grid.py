@@ -4,13 +4,14 @@ from PyQt6.QtCore import QMimeData, Qt, QTimer, pyqtSignal
 from PyQt6.QtGui import QDrag, QResizeEvent
 from PyQt6.QtWidgets import QLabel, QToolButton, QWidget
 
-from igloo.db.entities import Shortcut
+from igloo.db.entities import Shortcut, ShortcutType
 from igloo.gui.theme import icon
 from .shortcut_tile import ShortcutTile
 
 
 class ShortcutGrid(QWidget):
     activated = pyqtSignal(object)
+    move_into_folder_requested = pyqtSignal(object, object)
     reorder_requested = pyqtSignal(int, int)
     edit_requested = pyqtSignal(object)
     delete_requested = pyqtSignal(object)
@@ -33,6 +34,10 @@ class ShortcutGrid(QWidget):
         self._target.setObjectName("dropTarget")
         self._target.setAttribute(Qt.WidgetAttribute.WA_TransparentForMouseEvents)
         self._target.hide()
+        self._line = QWidget(self)
+        self._line.setObjectName("insertionLine")
+        self._line.setAttribute(Qt.WidgetAttribute.WA_TransparentForMouseEvents)
+        self._line.hide()
         self._turn = QTimer(self, singleShot=True, interval=600)
         self._turn.timeout.connect(self._turn_page)
         self._direction = 0
@@ -150,6 +155,7 @@ class ShortcutGrid(QWidget):
         drag.setPixmap(tile.grab())
         drag.setHotSpot(tile.rect().center())
         drag.setDragCursor(icon("closed-hand").pixmap(24, 24), Qt.DropAction.MoveAction)
+        self._source = source
         self._destination = None
         drag.exec(Qt.DropAction.MoveAction)
         drag.deleteLater()
@@ -157,14 +163,24 @@ class ShortcutGrid(QWidget):
         if self._destination is None:
             if self.page != original_page:
                 self._change_page(original_page - self.page)
-        elif self._destination != source:
-            self.reorder_requested.emit(source, self._destination)
+            return
+
+        slot, zone = self._destination
+        index = self.page * self.capacity + slot
+        if zone == "inside":
+            self.move_into_folder_requested.emit(self.shortcuts[source], self.shortcuts[index])
+        else:
+            destination = index + (zone == "after")
+            if source < destination:
+                destination -= 1
+            if destination != source:
+                self.reorder_requested.emit(source, destination)
 
     def dragEnterEvent(self, event):
         if event.source() is self:
             event.acceptProposedAction()
 
-    def _slot_at(self, pos) -> int | None:
+    def _drop_at(self, pos) -> tuple[int, str] | None:
         if not self.tiles or not self.rect().contains(pos):
             return None
         if not self.GUTTER <= pos.x() < self.width() - self.GUTTER:
@@ -175,24 +191,46 @@ class ShortcutGrid(QWidget):
             delta = self.tiles[index].geometry().center() - pos
             return delta.x() ** 2 + delta.y() ** 2
 
-        return min(range(len(self.tiles)), key=distance)
+        slot = min(range(len(self.tiles)), key=distance)
+        index = self.page * self.capacity + slot
+        if index == self._source:
+            return None
+        rect = self.tiles[slot].geometry()
+        x = pos.x() - rect.left()
+        if (self.shortcuts[index].type == ShortcutType.FOLDER and rect.contains(pos)
+                and rect.width() <= 4 * x < 3 * rect.width()):
+            return slot, "inside"
+        return slot, "before" if 2 * x < rect.width() else "after"
 
     def dragMoveEvent(self, event):
         if event.source() is not self:
             return
         pos = event.position().toPoint()
-        slot = self._slot_at(pos)
-        if slot is None:
+        if not self.GUTTER <= pos.x() < self.width() - self.GUTTER:
             self._target.hide()
+            self._line.hide()
             direction = -1 if pos.x() < self.GUTTER else 1
             if direction != self._direction:
                 self._direction = direction
                 self._turn.start()
         else:
             self._clear_hover()
-            self._target.setGeometry(self.tiles[slot].geometry())
-            self._target.show()
-            self._target.raise_()
+            drop = self._drop_at(pos)
+            if drop is None:
+                event.ignore()
+                return
+            slot, zone = drop
+            rect = self.tiles[slot].geometry()
+            if zone == "inside":
+                marker = self._target
+                marker.setGeometry(rect)
+            else:
+                marker = self._line
+                x = (rect.left() - self.SPACING // 2 if zone == "before"
+                     else rect.right() + 1 + self.SPACING // 2)
+                marker.setGeometry(x - 2, rect.top(), 4, rect.height())
+            marker.show()
+            marker.raise_()
         event.acceptProposedAction()
 
     def _turn_page(self):
@@ -202,13 +240,13 @@ class ShortcutGrid(QWidget):
         self._turn.stop()
         self._direction = 0
         self._target.hide()
+        self._line.hide()
 
     def dragLeaveEvent(self, event):
         self._clear_hover()
 
     def dropEvent(self, event):
         if event.source() is self:
-            slot = self._slot_at(event.position().toPoint())
-            if slot is not None:
-                self._destination = self.page * self.capacity + slot
+            self._destination = self._drop_at(event.position().toPoint())
+            if self._destination is not None:
                 event.acceptProposedAction()

@@ -30,6 +30,7 @@ QToolButton#shortcutTile { border-radius: 12px; padding: 4px; font-weight: 500; 
 QToolButton#shortcutTile:hover { border-color: #6096ff; }
 QToolButton#caret { padding: 0; border-radius: 16px; }
 #dropTarget { background: rgba(96,150,255,45); border: 2px solid #91b7ff; border-radius: 12px; }
+#insertionLine { background: #91b7ff; border: none; border-radius: 2px; }
 #primary, QDialogButtonBox QPushButton:default {
     background: #6096ff;
     color: #101826;
