@@ -7,3 +7,6 @@ starting_path: "/"
 
 # Tile size options are small, medium and large.
 tile_size: medium
+
+# Shortcut label overflow options are ellipsis and wrap.
+label_overflow: ellipsis

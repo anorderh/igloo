@@ -32,7 +32,7 @@ class MainWindow(QMainWindow):
         self.app_bar = AppBar()
         self.container = AppContainer()
         self.grid = self.container.grid
-        self.grid.set_tile_size(config.tile_size)
+        self.grid.set_tile_options(config.tile_size, config.label_overflow)
         layout.addWidget(self.app_bar)
         layout.addWidget(self.container, 1)
         self.setCentralWidget(content)
@@ -116,7 +116,7 @@ class MainWindow(QMainWindow):
     def _settings(self) -> None:
         dialog = SettingsModal(self, self.manager)
         if dialog.exec():
-            self.grid.set_tile_size(self.config.tile_size)
+            self.grid.set_tile_options(self.config.tile_size, self.config.label_overflow)
         dialog.deleteLater()
 
     def _delete(self, item: Shortcut) -> None:

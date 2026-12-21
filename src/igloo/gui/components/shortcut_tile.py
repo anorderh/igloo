@@ -1,5 +1,8 @@
-from PyQt6.QtCore import QSize, Qt, QTimer, pyqtSignal
-from PyQt6.QtWidgets import QMenu, QToolButton, QWidget
+from math import ceil
+
+from PyQt6.QtCore import QPointF, QRect, QSize, Qt, QTimer, pyqtSignal
+from PyQt6.QtGui import QFont, QIcon, QTextLayout, QTextOption
+from PyQt6.QtWidgets import QMenu, QStyle, QStyleOptionToolButton, QStylePainter, QToolButton, QWidget
 
 from igloo.db.entities import Shortcut
 from igloo.gui.icon_library import resolve_icon
@@ -17,12 +20,14 @@ class ShortcutTile(QToolButton):
         "large": (160, 120, 80),
     }
 
-    def __init__(self, shortcut: Shortcut, parent: QWidget, size: str = "medium"):
+    def __init__(self, shortcut: Shortcut, parent: QWidget, size: str = "medium",
+                 label_overflow: str = "ellipsis"):
         super().__init__(parent)
         self.shortcut = shortcut
         self._held = False
         self._hold = QTimer(self, singleShot=True, interval=400)
         self._hold.timeout.connect(self._start_drag)
+        self._wrap = label_overflow == "wrap"
         width, height, icon_size = self.SIZES[size]
         self.setFixedSize(width, height)
         self.setToolButtonStyle(Qt.ToolButtonStyle.ToolButtonTextUnderIcon)
@@ -32,10 +37,54 @@ class ShortcutTile(QToolButton):
         self.setAccessibleName(shortcut.label)
         self.setToolTip(shortcut.label)
         self.ensurePolished()
+        if self._wrap:
+            self._label = self.layout_label(shortcut.label, size, self.font())
+            self.setFixedHeight(self.wrapped_height(size, self._label))
+            return
         label = self.fontMetrics().elidedText(
             shortcut.label, Qt.TextElideMode.ElideRight, width - 22
         )
         self.setText(label.replace("&", "&&"))
+
+    @classmethod
+    def wrapped_height(cls, size: str, layout: QTextLayout) -> int:
+        _, minimum, side = cls.SIZES[size]
+        # Icon top inset, label gap and bottom inset total 20 pixels.
+        return max(minimum, side + 20 + ceil(layout.boundingRect().height()))
+
+    @classmethod
+    def layout_label(cls, text: str, size: str, font: QFont) -> QTextLayout:
+        width = cls.SIZES[size][0] - 22
+        options = QTextOption(Qt.AlignmentFlag.AlignHCenter)
+        options.setWrapMode(QTextOption.WrapMode.WrapAtWordBoundaryOrAnywhere)
+        layout = QTextLayout(text, font)
+        layout.setTextOption(options)
+        layout.beginLayout()
+        y = 0.0
+        while True:
+            line = layout.createLine()
+            if not line.isValid():
+                break
+            line.setLineWidth(width)
+            line.setPosition(QPointF(0, y))
+            y += line.height()
+        layout.endLayout()
+        return layout
+
+    def paintEvent(self, event):
+        if not self._wrap:
+            return super().paintEvent(event)
+
+        # Keep the native button states while drawing the label below the icon.
+        option = QStyleOptionToolButton()
+        self.initStyleOption(option)
+        option.icon = QIcon()
+        painter = QStylePainter(self)
+        painter.drawComplexControl(QStyle.ComplexControl.CC_ToolButton, option)
+        side = self.iconSize().width()
+        self.icon().paint(painter, QRect((self.width() - side) // 2, 8, side, side))
+        painter.setPen(self.palette().buttonText().color())
+        self._label.draw(painter, QPointF(11, side + 12))
 
     def mousePressEvent(self, event):
         if event.button() == Qt.MouseButton.LeftButton:

@@ -1,7 +1,7 @@
 from PyQt6.QtWidgets import QCheckBox, QComboBox, QDialog, QDialogButtonBox, QFormLayout, QMessageBox
 from yaml import YAMLError
 
-from igloo.app.config import TILE_SIZES
+from igloo.app.config import LABEL_OVERFLOW_OPTIONS, TILE_SIZES
 from igloo.app.shortcuts import ShortcutManager
 
 
@@ -24,6 +24,11 @@ class SettingsModal(QDialog):
             self.tile_size.addItem(size.capitalize(), size)
         self.tile_size.setCurrentIndex(self.tile_size.findData(self.config.tile_size))
         layout.addRow("Tile size", self.tile_size)
+        self.label_overflow = QComboBox()
+        for mode in LABEL_OVERFLOW_OPTIONS:
+            self.label_overflow.addItem(mode.capitalize(), mode)
+        self.label_overflow.setCurrentIndex(self.label_overflow.findData(self.config.label_overflow))
+        layout.addRow("Label overflow", self.label_overflow)
         self.autostart = QCheckBox("Start Igloo at login")
         self.autostart.setChecked(self.config.is_autostart_enabled())
         layout.addRow("Autostart", self.autostart)
@@ -38,7 +43,9 @@ class SettingsModal(QDialog):
             enabled = self.autostart.isChecked()
             if enabled != self.config.is_autostart_enabled():
                 self.config.set_autostart(enabled)
-            self.config.save_settings(self.folder.currentText(), self.tile_size.currentData())
+            self.config.save_settings(
+                self.folder.currentText(), self.tile_size.currentData(), self.label_overflow.currentData()
+            )
         except (OSError, ValueError, YAMLError) as error:
             QMessageBox.warning(self, "Could not save settings", str(error))
             return
